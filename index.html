@@ -1,0 +1,470 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Animal adoption interest queue management application">
+    <title>ShelterDesk | Animal Adoption</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- Navigation -->
+
+    <header>
+        <nav class="wrap nav" aria-label="Main navigation">
+
+            <a class="brand" href="#home">
+                ShelterDesk
+            </a>
+
+            <div class="links">
+                <a href="#home">Home</a>
+                <a href="#animals">Our Animals</a>
+                <a href="#adoption">Register Interest</a>
+                <a href="#queue">Adoption Queue</a>
+            </div>
+
+            <a class="btn" href="#adoption">Adopt a Pet</a>
+
+        </nav>
+    </header>
+
+    <main id="main">
+
+        <!-- Hero Section -->
+
+        <section class="hero" id="home">
+
+            <div class="wrap hero-grid">
+
+                <div>
+                    <p class="overline">ANIMAL ADOPTION</p>
+
+                    <h1>
+                        Little paws.<br>
+                        New beginnings.
+                    </h1>
+
+                    <p>
+                        Discover a companion and take the first step
+                        toward giving an animal a loving home.
+                    </p>
+
+                    <a class="btn light" href="#animals">
+                        Explore Animals &rarr;
+                    </a>
+                </div>
+
+                <div class="hero-photo"
+                     role="img"
+                     aria-label="Illustrative golden retriever and cat sitting together">
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Dashboard Statistics -->
+
+        <section class="wrap section"
+                 aria-label="Adoption overview">
+
+            <h2>Adoption Overview</h2>
+
+            <div class="stats">
+
+                <article>
+                    <span>Animal Profiles</span>
+                    <strong id="animal-count">24</strong>
+                </article>
+
+                <article>
+                    <span>Total Requests</span>
+                    <strong id="total">0</strong>
+                </article>
+
+                <article>
+                    <span>Pending Review</span>
+                    <strong id="pending">0</strong>
+                </article>
+
+                <article>
+                    <span>Approved</span>
+                    <strong id="approved">0</strong>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Animal Catalog -->
+
+        <section id="animals" class="section gray">
+
+            <div class="wrap">
+
+                <h2>Find Your Companion</h2>
+
+                <p>
+                    Explore 24 illustrative animal profiles
+                    across four categories.
+                </p>
+
+                <div class="categories"
+                     id="categories"
+                     role="group"
+                     aria-label="Animal categories">
+                </div>
+
+                <div class="toolbar">
+
+                    <div>
+                        <h3 id="catalog-title">All Animals</h3>
+
+                        <p id="catalog-count" role="status"></p>
+                    </div>
+
+                    <div>
+                        <label for="animal-search">
+                            Search Animals
+                        </label>
+
+                        <input type="search"
+                               id="animal-search"
+                               placeholder="Search breed or ID">
+                    </div>
+
+                    <button class="btn secondary"
+                            type="button"
+                            id="all"
+                            aria-pressed="true">
+                        All Animals
+                    </button>
+
+                </div>
+
+                <div class="cards" id="cards"></div>
+
+                <div class="empty"
+                     id="catalog-empty" hidden>
+                    No data found
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Adoption Registration Section -->
+
+        <section id="adoption"
+                 class="wrap section form-layout">
+
+            <div>
+
+                <p class="overline">YOUR ADOPTION JOURNEY</p>
+
+                <h2>
+                    Give a little love.<br>
+                    Change a life.
+                </h2>
+
+                <p>
+                    Select an animal, register interest and
+                    follow its request in the queue.
+                    This is a demonstration, not a real
+                    adoption service.
+                </p>
+
+                <div class="intro-photo"
+                     role="img"
+                     aria-label="Illustrative cat portrait">
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <h2>Register Adoption Interest</h2>
+
+                <form id="form" novalidate>
+
+                    <div class="field">
+
+                        <label for="applicant">
+                            Applicant Reference *
+                        </label>
+
+                        <input id="applicant"
+                               required
+                               maxlength="24"
+                               placeholder="APP-001"
+                               aria-describedby="applicant-error">
+
+                        <small id="applicant-error"
+                               class="error"></small>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="category">
+                            Animal Category *
+                        </label>
+
+                        <select id="category"
+                                required
+                                aria-describedby="category-error">
+
+                            <option value="">Choose category</option>
+                            <option>Dog</option>
+                            <option>Cat</option>
+                            <option>Rabbit</option>
+                            <option>Hamster</option>
+
+                        </select>
+
+                        <small class="error"
+                               id="category-error"></small>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="breed">
+                            Animal Variety *
+                        </label>
+
+                        <select id="breed"
+                                required
+                                disabled
+                                aria-describedby="breed-error">
+
+                            <option value="">
+                                Choose category first
+                            </option>
+
+                        </select>
+
+                        <small class="error"
+                               id="breed-error"></small>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="experience">
+                            Adoption Experience *
+                        </label>
+
+                        <select id="experience"
+                                required
+                                aria-describedby="experience-error">
+
+                            <option value="">Choose experience</option>
+
+                            <option>First-time adopter</option>
+
+                            <option>Experienced adopter</option>
+
+                        </select>
+
+                        <small class="error"
+                               id="experience-error"></small>
+
+                    </div>
+
+                    <!-- Selected Animal Preview -->
+
+                    <div id="preview" class="preview" hidden>
+
+                        <img id="preview-image"
+                             alt=""
+                             width="80"
+                             height="80">
+
+                        <span id="preview-text"></span>
+
+                    </div>
+
+                    <p class="note">
+                        Use an anonymous reference.
+                        Do not enter names, phone numbers
+                        or email addresses.
+                    </p>
+
+                    <button type="submit"
+                            class="btn full"
+                            id="submit">
+                        Add to Adoption Queue
+                    </button>
+
+                    <button type="reset"
+                            id="reset"
+                            class="btn secondary full">
+                        Clear Form
+                    </button>
+
+                </form>
+
+                <p id="loading" role="status" hidden>
+
+                    <span class="spinner"
+                          aria-hidden="true"></span>
+
+                    Processing request...
+
+                </p>
+
+                <p id="message"
+                   role="status"
+                   class="message"></p>
+
+            </div>
+
+        </section>
+
+        <!-- Adoption Queue -->
+
+        <section id="queue" class="section gray">
+
+            <div class="wrap">
+
+                <h2>Adoption Interest Queue</h2>
+
+                <p>
+                    Review and manage registered demo requests.
+                </p>
+
+                <div class="panel queue-panel">
+
+                    <div class="filters">
+
+                        <div>
+
+                            <label for="queue-search">
+                                Search Requests
+                            </label>
+
+                            <input id="queue-search"
+                                   type="search"
+                                   placeholder="Search ID, breed or reference">
+
+                        </div>
+
+                        <div>
+
+                            <label for="status-filter">Status</label>
+
+                            <select id="status-filter">
+
+                                <option>All</option>
+                                <option>Pending</option>
+                                <option>Approved</option>
+
+                            </select>
+
+                        </div>
+
+                        <div>
+
+                            <label for="category-filter">
+                                Category
+                            </label>
+
+                            <select id="category-filter">
+
+                                <option>All</option>
+                                <option>Dog</option>
+                                <option>Cat</option>
+                                <option>Rabbit</option>
+                                <option>Hamster</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="table-wrap"
+                         tabindex="0"
+                         role="region"
+                         aria-label="Adoption requests">
+
+                        <table>
+
+                            <caption class="sr-only">
+                                Registered adoption interest requests
+                            </caption>
+
+                            <thead>
+
+                                <tr>
+                                    <th scope="col">Request ID</th>
+                                    <th scope="col">Applicant</th>
+                                    <th scope="col">Animal ID</th>
+                                    <th scope="col">Category</th>
+                                    <th scope="col">Variety</th>
+                                    <th scope="col">Experience</th>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="queue-body"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="empty" id="queue-empty">
+
+                        <strong>No data found</strong>
+
+                        <p>No requests match this view.</p>
+
+                    </div>
+
+                    <p id="result-count" role="status"></p>
+
+                    <p id="queue-message"
+                       role="status"
+                       class="message"></p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <div class="wrap footer">
+
+            <div>
+
+                <strong>ShelterDesk</strong>
+
+                <p>Animal Adoption Demonstration</p>
+
+            </div>
+
+            <p>Client Project A· ENG-22666</p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
+
